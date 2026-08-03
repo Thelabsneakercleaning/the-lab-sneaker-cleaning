@@ -30,7 +30,7 @@ export default function ContactPage() {
             </h2>
 
             <p className="mt-2 text-2xl text-black">
-             info@thelabsa.co.za
+             info@thelabsneakercleaning.co.za
             </p>
           </div>
 
