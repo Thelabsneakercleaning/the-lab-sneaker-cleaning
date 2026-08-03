@@ -1,5 +1,5 @@
 "use client";
-
+export const dynamic = "force-dynamic";
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -89,4 +89,11 @@ function CustomerDetailsForm() {
 
   </main>
 );
+}
+export default function CustomerDetailsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <CustomerDetailsForm />
+    </Suspense>
+  );
 }
