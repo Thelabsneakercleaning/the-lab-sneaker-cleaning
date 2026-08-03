@@ -14,7 +14,7 @@ const cards = [
     subtitle: "ONLINE BOOKING",
     description:
       "Choose your service and book your clean in just a few simple steps.",
-    image: "/images/book-your-clean-v2.png",
+   image: "/images/Book-your-clean-v2.png",
     link: "/book",
   },
   {
