@@ -3,28 +3,28 @@ import Image from "next/image";
 const work = [
   {
     title: "Regular Cleaning",
-    before: "/images/work/regular-before.png",
-    after: "/images/work/regular-after.png",
+    before: "/images/work/regular-before.PNG",
+    after: "/images/work/regular-after.PNG",
   },
   {
     title: "Luxury Cleaning",
-    before: "/images/work/luxury-before.png",
-    after: "/images/work/luxury-after.png",
+    before: "/images/work/luxury-before.PNG",
+    after: "/images/work/luxury-after.PNG",
   },
   {
   title: "Suede Cleaning",
-  before: "/images/work/suede-cleaning-before.png",
-  after: "/images/work/suede-cleaning-after.png",
+  before: "/images/work/suede-cleaning-before.PNG",
+  after: "/images/work/suede-cleaning-after.PNG",
 },
   {
     title: "Suede Colour Restoration",
-    before: "/images/work/suede-restoration-before.png",
-    after: "/images/work/suede-restoration-after.png",
+    before: "/images/work/suede-restoration-before.PNG",
+    after: "/images/work/suede-restoration-after.PNG",
   },
   {
   title: "Sole Whitening",
-  before: "/images/work/sole-whitening-before.png",
-  after: "/images/work/sole-whitening-after.png",
+  before: "/images/work/sole-whitening-before.PNG",
+  after: "/images/work/sole-whitening-after.PNG",
 },
 ];
 
