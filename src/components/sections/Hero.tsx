@@ -11,7 +11,7 @@ export default function Hero() {
           width={900}
           height={300}
           priority
-          className="w-full max-w-3xl"
+          className="w-[140%] max-w-none md:w-full md:max-w-3xl"
         />
 
         
