@@ -18,7 +18,7 @@ export default function Home() {
             Premium Sneaker & Luxury Bag Care
           </h2>
 
-          <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-gray-600 text-left">
+          <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-gray-600 text-justify">
   At The Lab, we specialise in premium sneaker and luxury bag cleaning,
   combining professional techniques with meticulous attention to detail.
   From everyday footwear to designer collections, every item is treated
