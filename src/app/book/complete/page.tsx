@@ -133,14 +133,14 @@ const { data, error } = await supabase
   .select()
   .single();
 
-const bookingReference = `LAB-${String(data.id).padStart(6, "0")}`;
+if (error || !data) {
+  console.error("Supabase booking error:", error);
+  alert(error?.message || "We could not save your booking. Please try again.");
+  setLoading(false);
+  return;
+}
 
-await supabase
-  .from("Bookings")
-  .update({
-    booking_reference: bookingReference,
-  })
-  .eq("id", data.id);
+const bookingReference = `LAB-${String(data.id).padStart(6, "0")}`;
   await fetch("/api/send-email", {
   method: "POST",
   headers: {
