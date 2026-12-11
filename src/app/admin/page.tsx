@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-export default function AdminPage() {
+function AdminDashboard() {
   const [bookings, setBookings] = useState<any[]>([]);
   const [search, setSearch] = useState("");
 const [selectedBooking, setSelectedBooking] = useState<any | null>(null);
@@ -264,5 +264,62 @@ async function updateStatus(id: number, status: string) {
   </div>
 )}
     </main>
+  );
+}
+
+export default function AdminPage() {
+  const [session, setSession] = useState<any>(null);
+  const [checking, setChecking] = useState(true);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loginError, setLoginError] = useState("");
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session);
+      setChecking(false);
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  async function signIn(e: { preventDefault: () => void }) {
+    e.preventDefault();
+    setLoginError("");
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) setLoginError("Incorrect email or password.");
+  }
+
+  if (checking) return null;
+
+  if (!session) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-gray-100 p-6">
+        <form onSubmit={signIn} className="w-full max-w-sm space-y-4 rounded-2xl bg-white p-8 shadow">
+          <h1 className="text-2xl font-bold">Admin Login</h1>
+          <input type="email" placeholder="Email" value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full rounded-xl border border-gray-300 px-4 py-3" />
+          <input type="password" placeholder="Password" value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full rounded-xl border border-gray-300 px-4 py-3" />
+          {loginError && <p className="text-sm text-red-600">{loginError}</p>}
+          <button type="submit" className="w-full rounded-xl bg-[#00ADE4] py-3 font-semibold text-white">
+            Sign in
+          </button>
+        </form>
+      </main>
+    );
+  }
+
+  return (
+    <>
+      <div className="flex justify-end bg-gray-100 px-10 pt-4">
+        <button onClick={() => supabase.auth.signOut()} className="text-sm text-gray-600 underline">
+          Sign out
+        </button>
+      </div>
+      <AdminDashboard />
+    </>
   );
 }
