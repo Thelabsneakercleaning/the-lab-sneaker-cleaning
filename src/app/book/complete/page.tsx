@@ -127,20 +127,15 @@ const booking = {
 
   total,
 };
-const { data, error } = await supabase
-  .from("Bookings")
-  .insert([booking])
-  .select()
-  .single();
-
-if (error || !data) {
+const { data: newId, error } = await supabase.rpc("create_booking", { b: booking });
+if (error || newId == null) {
   console.error("Supabase booking error:", error);
   alert(error?.message || "We could not save your booking. Please try again.");
   setLoading(false);
   return;
 }
 
-const bookingReference = `LAB-${String(data.id).padStart(6, "0")}`;
+const bookingReference = `LAB-${String(newId).padStart(6, "0")}`;
   await fetch("/api/send-email", {
   method: "POST",
   headers: {
